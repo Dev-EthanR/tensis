@@ -38,9 +38,9 @@ function App() {
 
   return (
     <main className="bg-white w-100 h-100 rounded-[10px] p-5 flex flex-col justify-evenly items-center">
-      <div className="text-center max-w-75">
+      <div className="text-center max-w-65">
         <h1 className="text-[40px] font-semibold">Tenzies</h1>
-        <p className="text-[#4A4E74]">
+        <p className="text-[#4A4E74] text-sm">
           Roll until all dice are the same. Click each die to freeze it at its
           current value between rolls.
         </p>
