@@ -2,7 +2,7 @@ import { useState } from "react";
 import Die from "./components/Die";
 
 function App() {
-  const [numbers, setNumbers] = useState(generateAllNewDice());
+  const [dice, setDice] = useState(generateAllNewDice());
   function generateAllNewDice() {
     const diceArray = [];
     for (let i = 0; i < 10; i++) {
@@ -15,8 +15,8 @@ function App() {
   return (
     <main className="bg-white w-100 h-100 rounded-[10px] p-5 flex flex-col justify-evenly items-center">
       <div className="grid grid-cols-5 grid-rows-2 gap-5">
-        {numbers.map((num) => (
-          <Die key={num.id} value={num.value} />
+        {dice.map((die) => (
+          <Die key={die.id} value={die.value} />
         ))}
       </div>
       <button
