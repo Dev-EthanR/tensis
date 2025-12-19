@@ -1,5 +1,5 @@
 function App() {
-  return <main className="bg-white w-80 h-80 rounded-[10px]"></main>;
+  return <main className="bg-white w-100 h-100 rounded-[10px]"></main>;
 }
 
 export default App;
