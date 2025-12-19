@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Confetti from "react-confetti";
 import Die from "./components/Die";
 
 function App() {
   const [dice, setDice] = useState(() => generateAllNewDice());
+  const buttonRef = useRef(null);
 
   let gameWon = false;
 
@@ -13,6 +14,10 @@ function App() {
   ) {
     gameWon = true;
   }
+
+  useEffect(() => {
+    if (gameWon) buttonRef.current.focus();
+  }, [gameWon]);
 
   function generateAllNewDice() {
     const diceArray = [];
@@ -43,6 +48,11 @@ function App() {
   return (
     <>
       {gameWon && <Confetti />}
+      <div aria-live="polite" className="sr-only">
+        {gameWon && (
+          <p>Congratulations! You won! Press "New Game" to start again.</p>
+        )}
+      </div>
       <main className="bg-white w-100 h-100 rounded-[10px] p-5 flex flex-col justify-evenly items-center">
         <div className="text-center max-w-65">
           <h1 className="text-[40px] font-semibold">Tenzies</h1>
@@ -59,6 +69,7 @@ function App() {
         <button
           className="cursor-pointer bg-accent rounded-md text-white w-25 h-12 text-lg"
           onClick={rollDice}
+          ref={buttonRef}
         >
           {gameWon ? "New Game" : "Roll"}
         </button>
