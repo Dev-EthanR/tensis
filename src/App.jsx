@@ -4,7 +4,7 @@ import Confetti from "react-confetti";
 import Die from "./components/Die";
 
 function App() {
-  const [dice, setDice] = useState(generateAllNewDice());
+  const [dice, setDice] = useState(() => generateAllNewDice());
   const { width, height } = useWindowSize();
 
   let gameWon = false;
