@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { useWindowSize } from "react-use";
 import Confetti from "react-confetti";
 import Die from "./components/Die";
 
 function App() {
   const [dice, setDice] = useState(() => generateAllNewDice());
-  const { width, height } = useWindowSize();
 
   let gameWon = false;
+
   if (
     dice.every((die) => die.isHeld) &&
     dice.every((die) => die.value === dice[0].value)
@@ -33,6 +32,7 @@ function App() {
   }
 
   function rollDice() {
+    if (gameWon) return setDice(generateAllNewDice());
     setDice((prev) =>
       prev.map((die) =>
         die.isHeld ? die : { ...die, value: Math.ceil(Math.random() * 6) }
@@ -42,7 +42,7 @@ function App() {
 
   return (
     <>
-      {gameWon && <Confetti width={width} height={height} />}
+      {gameWon && <Confetti />}
       <main className="bg-white w-100 h-100 rounded-[10px] p-5 flex flex-col justify-evenly items-center">
         <div className="text-center max-w-65">
           <h1 className="text-[40px] font-semibold">Tenzies</h1>
